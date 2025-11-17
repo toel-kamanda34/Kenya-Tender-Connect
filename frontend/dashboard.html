@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Dashboard • Kenya Tender Connect</title>
+    <link rel="stylesheet" href="static/css/style.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-logo">Kenya Tender Connect</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tenders.html">Tenders</a></li>
+        <li><a href="#" id="logoutBtn" class="btn-login">Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+      <h1>My Dashboard</h1>
+      <p>View your saved tenders, profile, and activities.</p>
+    </header>
+
+    <section class="dashboard-container">
+      <!-- LEFT: PROFILE CARD -->
+      <div class="dashboard-left">
+        <div class="profile-card">
+          <h3 id="userName">Loading...</h3>
+          <p id="userEmail">Loading...</p>
+          <a href="edit-profile.html" class="btn-small">Edit Profile</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: MAIN CONTENT -->
+      <div class="dashboard-right">
+        <!-- SAVED TENDERS -->
+        <h2>Saved Tenders</h2>
+        <div id="savedTenders" class="dashboard-list">
+          <p>Loading...</p>
+        </div>
+
+        <h2 style="margin-top: 40px">Recently Viewed</h2>
+        <div id="recentTenders" class="dashboard-list">
+          <p>No recent tenders yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2025 Kenya Tender Connect</p>
+    </footer>
+
+    <script src="static/js/dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard • Kenya Tender Connect</title>
+    <link rel="stylesheet" href="static/css/style.css" />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="nav-logo">Admin Panel</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#" id="logoutBtn" class="btn-login">Logout</a></li>
+      </ul>
+    </nav>
+
+    <header class="page-header">
+      <h1>Admin Dashboard</h1>
+      <p>Manage Tenders</p>
+    </header>
+
+    <div class="admin-container">
+      <!-- ADD TENDER FORM -->
+      <section class="admin-section">
+        <h2>Add New Tender</h2>
+
+        <form id="addTenderForm" enctype="multipart/form-data">
+          <input type="text" id="title" placeholder="Tender Title" required />
+          <textarea
+            id="description"
+            placeholder="Description"
+            required
+          ></textarea>
+
+          <input type="text" id="category" placeholder="Category" />
+          <input type="text" id="county" placeholder="County" />
+
+          <label>Deadline:</label>
+          <input type="date" id="deadline" />
+
+          <label>PDF Document (optional):</label>
+          <input type="file" id="pdf" accept="application/pdf" />
+
+          <button type="submit" class="btn-primary">Add Tender</button>
+        </form>
+
+        <p id="addTenderMsg"></p>
+      </section>
+
+      <!-- TENDER LIST -->
+      <section class="admin-section">
+        <h2>Existing Tenders</h2>
+
+        <div id="adminTenderList"></div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>© 2025 Kenya Tender Connect</p>
+    </footer>
+
+    <!-- <script src="static/js/admin.js"></script> -->
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tenders • Kenya Tender Connect</title>
+    <link rel="stylesheet" href="static/css/style.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-logo">Kenya Tender Connect</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tenders.html" class="active">Tenders</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html" class="btn-register">Register</a></li>
+      </ul>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="page-header">
+      <h1>Available Tenders</h1>
+      <p>Search and filter through verified youth-accessible tenders.</p>
+    </header>
+
+    <!-- FILTERS SECTION -->
+    <section class="filters">
+      <input type="text" id="searchInput" placeholder="Search..." />
+
+      <select id="filterCategory">
+        <option value="">All Categories</option>
+        <option value="Construction">Construction</option>
+        <option value="ICT">ICT</option>
+        <option value="Supplies">Supplies</option>
+        <option value="Consultancy">Consultancy</option>
+      </select>
+
+      <select id="filterCounty">
+        <option value="">All Counties</option>
+        <option value="Nairobi">Nairobi</option>
+        <option value="Mombasa">Mombasa</option>
+        <option value="Kisumu">Kisumu</option>
+        <option value="Nakuru">Nakuru</option>
+        <option value="Kiambu">Kiambu</option>
+      </select>
+
+      <select id="filterDeadline">
+        <option value="">Any Deadline</option>
+        <option value="today">Due Today</option>
+        <option value="week">This Week</option>
+        <option value="month">This Month</option>
+      </select>
+
+      <button class="btn-primary" onclick="applyFilters()">
+        Apply Filters
+      </button>
+    </section>
+
+    <!-- TENDER LIST GRID -->
+    <section class="tender-list">
+      <div id="tendersContainer" class="tenders-grid">
+        <!-- JS populates tenders here -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>© 2025 Kenya Tender Connect</p>
+    </footer>
+
+    <script src="static/js/tenders.js"></script>
+  </body>
+</html>

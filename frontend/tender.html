@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tender Details • Kenya Tender Connect</title>
+    <link rel="stylesheet" href="static/css/style.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-logo">Kenya Tender Connect</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tenders.html">Tenders</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html" class="btn-register">Register</a></li>
+      </ul>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+      <h1 id="tenderTitle">Loading...</h1>
+      <p id="tenderDeadline"></p>
+    </header>
+
+    <!-- CONTENT -->
+    <section class="tender-details-section">
+      <!-- LEFT SIDE -->
+      <div class="tender-details-left">
+        <h2>Description</h2>
+        <p id="tenderDescription">Loading...</p>
+
+        <h3>Category</h3>
+        <p id="tenderCategory"></p>
+
+        <h3>County</h3>
+        <p id="tenderCounty"></p>
+
+        <h3>Requirements</h3>
+        <ul id="requirementsList">
+          <li>Loading...</li>
+        </ul>
+
+        <h3>Attached Documents</h3>
+        <div id="documentsList">
+          <p>No documents available.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE ACTION BOX -->
+      <div class="tender-details-right">
+        <div class="action-box">
+          <button class="btn-primary" id="applyBtn">Apply Now</button>
+          <button class="btn-small" id="saveBtn">Save Tender</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>© 2025 Kenya Tender Connect</p>
+    </footer>
+
+    <script src="static/js/tender-details.js"></script>
+  </body>
+</html>

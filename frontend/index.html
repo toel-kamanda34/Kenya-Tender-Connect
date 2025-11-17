@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kenya Tender Connect</title>
+    <link rel="stylesheet" href="static/css/style.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-logo">Kenya Tender Connect</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tenders.html">Tenders</a></li>
+        <li><a href="login.html" class="btn-login">Login</a></li>
+        <li><a href="register.html" class="btn-register">Register</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Access Verified Government Tenders for Kenyan Youth</h1>
+        <p>Simple. Transparent. Youth-friendly.</p>
+
+        <!-- Search Bar -->
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search tenders..." />
+          <button onclick="searchTenders()">Search</button>
+        </div>
+
+        <a href="tenders.html" class="btn-primary">Browse Tenders</a>
+      </div>
+    </section>
+
+    <!-- FEATURED TENDERS -->
+    <section class="featured-section">
+      <h2>Featured Tenders</h2>
+
+      <div id="featuredContainer" class="featured-grid">
+        <!-- JS will insert featured tenders -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>© 2025 Kenya Tender Connect — Empowering Youth Access</p>
+    </footer>
+
+    <script>
+      // Basic search redirect
+      function searchTenders() {
+        const q = document.getElementById("searchInput").value.trim();
+        if (q) window.location.href = `tenders.html?q=${encodeURIComponent(q)}`;
+        else window.location.href = `tenders.html`;
+      }
+
+      // Load featured tenders (first 3)
+      async function loadFeatured() {
+        try {
+          const res = await fetch("/api/tenders");
+          const data = await res.json();
+          const firstThree = data.slice(0, 3);
+
+          const container = document.getElementById("featuredContainer");
+          container.innerHTML = firstThree
+            .map(
+              (t) => `
+          <div class="featured-card">
+            <h3>${t.title}</h3>
+            <p>Deadline: ${t.closing_date || "N/A"}</p>
+            <a href="tender.html?id=${t.id}" class="btn-small">View Details</a>
+          </div>
+        `
+            )
+            .join("");
+        } catch (err) {
+          console.log("Error loading featured tenders", err);
+        }
+      }
+
+      loadFeatured();
+    </script>
+  </body>
+</html>
