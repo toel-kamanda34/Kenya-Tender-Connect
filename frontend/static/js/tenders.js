@@ -1,4 +1,5 @@
-const API_URL = "/api/tenders";
+const API_BASE = "http://localhost:5000";
+const API_URL = `${API_BASE}/api/tenders`;
 
 document.addEventListener("DOMContentLoaded", () => {
   loadTenders();
