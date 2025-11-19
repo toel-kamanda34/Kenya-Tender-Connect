@@ -60,24 +60,50 @@
       // Load featured tenders (first 3)
       async function loadFeatured() {
         try {
-          const res = await fetch("/api/tenders");
+          console.log("🔄 Loading featured tenders...");
+
+          // 🔥 USE FULL FLASK URL
+          const res = await fetch("http://localhost:5000/api/tenders");
+          console.log("📡 Response status:", res.status);
+
+          if (!res.ok) throw new Error(`API error: ${res.status}`);
+
           const data = await res.json();
-          const firstThree = data.slice(0, 3);
+          console.log("📊 API data:", data);
+
+          // 🔥 EXTRACT TENDERS FROM NESTED RESPONSE
+          const tenders = data.tenders || data || [];
+          console.log("🎯 Tenders found:", tenders.length);
+
+          const firstThree = tenders.slice(0, 3);
+          console.log("⭐ Featured tenders:", firstThree);
 
           const container = document.getElementById("featuredContainer");
+
+          if (firstThree.length === 0) {
+            container.innerHTML = "<p>No featured tenders available</p>";
+            return;
+          }
+
           container.innerHTML = firstThree
             .map(
               (t) => `
-          <div class="featured-card">
-            <h3>${t.title}</h3>
-            <p>Deadline: ${t.closing_date || "N/A"}</p>
-            <a href="tender.html?id=${t.id}" class="btn-small">View Details</a>
-          </div>
-        `
+      <div class="featured-card">
+        <h3>${t.title}</h3>
+        <p>Deadline: ${t.closing_date || "N/A"}</p>
+        <a href="tender-details.html?id=${
+          t.id
+        }" class="btn-small">View Details</a>
+      </div>
+    `
             )
             .join("");
+
+          console.log("✅ Featured tenders loaded successfully");
         } catch (err) {
-          console.log("Error loading featured tenders", err);
+          console.error("❌ Error loading featured tenders", err);
+          document.getElementById("featuredContainer").innerHTML =
+            "<p>Unable to load featured tenders. Please try again later.</p>";
         }
       }
 

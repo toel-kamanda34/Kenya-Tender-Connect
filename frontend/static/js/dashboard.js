@@ -127,7 +127,7 @@ async function loadUserTenders() {
           <p class="tender-meta">${tender.category} • ${tender.county}</p>
           <p class="tender-meta">Closes: ${closingDate}</p>
           <div class="card-actions">
-            <a href="tender.html?id=${tender.id}" class="btn-small">View Details</a>
+            <a href="tender-details.html?id=${tender.id}" class="btn-small">View Details</a>
             <button class="btn-small btn-secondary" onclick="saveTender(${tender.id})">Save</button>
           </div>
         </div>
@@ -153,7 +153,7 @@ async function loadUserTenders() {
         html += `
           <div class="dashboard-card">
             <h4>${t.title}</h4>
-            <a href="tender.html?id=${t.id}" class="btn-small">View</a>
+            <a href="tender-details.html?id=${t.id}" class="btn-small">View</a>
           </div>
         `;
       }
@@ -228,7 +228,7 @@ async function loadSavedTenders() {
       html += `
         <div class="dashboard-card">
           <h4>${t.title}</h4>
-          <a href="tender.html?id=${t.id}" class="btn-small">View</a>
+          <a href="tender-details.html?id=${t.id}" class="btn-small">View</a>
           <button class="btn-small btn-secondary" onclick="removeSavedTender(${t.id})">Remove</button>
         </div>
       `;
@@ -250,7 +250,7 @@ async function loadSavedTenders() {
       html += `
         <div class="dashboard-card">
           <h4>${t.title}</h4>
-          <a href="tender.html?id=${t.id}" class="btn-small">View</a>
+          <a href="tender-details.html?id=${t.id}" class="btn-small">View</a>
         </div>
       `;
     }

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -40,6 +40,118 @@
 
       <p id="loginError" class="auth-error"></p>
     </section>
+
+    <script src="static/js/auth.js"></script>
+  </body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login • Kenya Tender Connect</title>
+    <link rel="stylesheet" href="static/css/style.css" />
+    <style>
+      .demo-buttons {
+        display: flex;
+        gap: 10px;
+        margin: 15px 0;
+      }
+      .demo-admin {
+        background: #dc3545;
+      }
+      .demo-user {
+        background: #28a745;
+      }
+      .message {
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .message.loading {
+        background: #d1ecf1;
+        color: #0c5460;
+      }
+      .message.success {
+        background: #d4edda;
+        color: #155724;
+      }
+      .message.error {
+        background: #f8d7da;
+        color: #721c24;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-logo">Kenya Tender Connect</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tenders.html">Tenders</a></li>
+        <li><a href="register.html" class="btn-register">Register</a></li>
+      </ul>
+    </nav>
+
+    <section class="auth-container">
+      <div class="auth-card">
+        <h1>Login to Your Account</h1>
+        <p>Access your tender dashboard</p>
+
+        <!-- Demo Login Buttons -->
+        <div class="demo-buttons">
+          <button
+            type="button"
+            class="btn-small demo-admin"
+            onclick="demoLogin('admin')"
+          >
+            Demo Admin Login
+          </button>
+          <button
+            type="button"
+            class="btn-small demo-user"
+            onclick="demoLogin('user')"
+          >
+            Demo User Login
+          </button>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="your@email.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              placeholder="Enter your password"
+            />
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">Login</button>
+        </form>
+
+        <div id="loginMessage" class="message"></div>
+
+        <p class="auth-link">
+          Don't have an account? <a href="register.html">Register here</a>
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2025 Kenya Tender Connect</p>
+    </footer>
 
     <script src="static/js/auth.js"></script>
   </body>

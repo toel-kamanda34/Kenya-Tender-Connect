@@ -1,8 +1,13 @@
 const API_BASE = "http://localhost:5000";
 const API_AUTH = `${API_BASE}/api/auth`;
 
-// LOGIN
+// Initialize when DOM loads
 document.addEventListener("DOMContentLoaded", () => {
+  initializeAuth();
+});
+
+function initializeAuth() {
+  // Login form handler
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
     loginForm.addEventListener("submit", async (e) => {
@@ -11,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Register form handler
   const registerForm = document.getElementById("registerForm");
   if (registerForm) {
     registerForm.addEventListener("submit", async (e) => {
@@ -18,20 +24,79 @@ document.addEventListener("DOMContentLoaded", () => {
       await registerUser();
     });
   }
-});
 
+  // Check if user is already logged in (redirect if needed)
+  checkExistingAuth();
+}
+
+// Check if user is already authenticated and redirect
+function checkExistingAuth() {
+  const token = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
+  const currentPage = window.location.pathname;
+
+  // Don't redirect if we're already on login/register pages
+  if (
+    currentPage.includes("login.html") ||
+    currentPage.includes("register.html")
+  ) {
+    return;
+  }
+
+  if (token && role) {
+    // Redirect based on role
+    if (role === "admin") {
+      if (
+        !currentPage.includes("admin.html") &&
+        !currentPage.includes("admin.html")
+      ) {
+        window.location.href = "admin.html";
+      }
+    } else {
+      if (!currentPage.includes("dashboard.html")) {
+        window.location.href = "dashboard.html";
+      }
+    }
+  } else if (
+    !currentPage.includes("login.html") &&
+    !currentPage.includes("register.html") &&
+    !currentPage.includes("index.html")
+  ) {
+    // Redirect to login if not authenticated and not on public pages
+    window.location.href = "login.html";
+  }
+}
+
+// LOGIN FUNCTION
 async function loginUser() {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+  const email =
+    document.getElementById("loginEmail")?.value.trim() ||
+    document.getElementById("email")?.value.trim();
+  const password =
+    document.getElementById("loginPassword")?.value ||
+    document.getElementById("password")?.value;
 
-  const errorBox = document.getElementById("loginError");
-  errorBox.textContent = "";
+  const errorBox =
+    document.getElementById("loginError") ||
+    document.getElementById("loginMessage");
+
+  if (!email || !password) {
+    showMessage(errorBox, "Please fill in all fields", "error");
+    return;
+  }
 
   // Show loading state
-  const submitBtn = document.querySelector("#loginForm button[type='submit']");
-  const originalText = submitBtn.textContent;
-  submitBtn.textContent = "Logging in...";
-  submitBtn.disabled = true;
+  const submitBtn =
+    document.querySelector("#loginForm button[type='submit']") ||
+    document.querySelector("form button[type='submit']");
+  const originalText = submitBtn?.textContent || "Login";
+
+  if (submitBtn) {
+    submitBtn.textContent = "Logging in...";
+    submitBtn.disabled = true;
+  }
+
+  showMessage(errorBox, "Logging in...", "loading");
 
   try {
     const res = await fetch(`${API_AUTH}/login`, {
@@ -41,53 +106,80 @@ async function loginUser() {
     });
 
     const data = await res.json();
+    console.log("📨 Login response:", data);
 
     if (!res.ok) {
-      errorBox.textContent = data.error || data.msg || "Login failed";
-      return;
+      throw new Error(data.error || data.msg || "Login failed");
     }
 
-    // Save token and user data
+    // Store user data
     localStorage.setItem("token", data.access_token);
     localStorage.setItem("user", JSON.stringify(data.user));
+    localStorage.setItem("role", data.user.role);
 
-    // Show success message
-    errorBox.style.color = "green";
-    errorBox.textContent = "Login successful! Redirecting...";
+    showMessage(
+      errorBox,
+      `✅ ${data.message || "Login successful!"}`,
+      "success"
+    );
 
-    // Redirect to dashboard after short delay
+    // Redirect based on role after short delay
     setTimeout(() => {
-      window.location.href = "dashboard.html";
-    }, 1000);
+      if (data.user.role === "admin") {
+        window.location.href = "admin.html";
+      } else {
+        window.location.href = "dashboard.html";
+      }
+    }, 1500);
   } catch (err) {
-    console.error("Login error:", err);
-    errorBox.textContent =
-      "Network error - make sure backend is running on port 5000";
+    console.error("❌ Login error:", err);
+    showMessage(errorBox, `❌ ${err.message}`, "error");
   } finally {
     // Reset button state
-    submitBtn.textContent = originalText;
-    submitBtn.disabled = false;
+    if (submitBtn) {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
   }
 }
 
-// REGISTER
+// REGISTER FUNCTION
 async function registerUser() {
-  const full_name = document.getElementById("regName").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
+  const full_name =
+    document.getElementById("regName")?.value.trim() ||
+    document.getElementById("name")?.value.trim();
+  const email =
+    document.getElementById("regEmail")?.value.trim() ||
+    document.getElementById("email")?.value.trim();
+  const password =
+    document.getElementById("regPassword")?.value ||
+    document.getElementById("password")?.value;
   const phone =
-    document.getElementById("regPhone")?.value.trim() || "+254700000000"; // Add phone field or use default
+    document.getElementById("regPhone")?.value.trim() ||
+    document.getElementById("phone")?.value.trim() ||
+    "+254700000000";
 
-  const errorBox = document.getElementById("registerError");
-  errorBox.textContent = "";
+  const errorBox =
+    document.getElementById("registerError") ||
+    document.getElementById("registerMessage");
+
+  if (!full_name || !email || !password) {
+    showMessage(errorBox, "Please fill in all required fields", "error");
+    return;
+  }
 
   // Show loading state
-  const submitBtn = document.querySelector(
-    "#registerForm button[type='submit']"
-  );
-  const originalText = submitBtn.textContent;
-  submitBtn.textContent = "Creating Account...";
-  submitBtn.disabled = true;
+  const submitBtn =
+    document.querySelector("#registerForm button[type='submit']") ||
+    document.querySelector("form button[type='submit']");
+  const originalText = submitBtn?.textContent || "Register";
+
+  if (submitBtn) {
+    submitBtn.textContent = "Creating Account...";
+    submitBtn.disabled = true;
+  }
+
+  showMessage(errorBox, "Creating your account...", "loading");
 
   try {
     const res = await fetch(`${API_AUTH}/register`, {
@@ -98,37 +190,95 @@ async function registerUser() {
         email,
         password,
         phone,
-        role: "youth", // Default role for new users
+        role: "youth", // Default role for new registrations
       }),
     });
 
     const data = await res.json();
+    console.log("📨 Registration response:", data);
 
     if (!res.ok) {
-      errorBox.textContent = data.error || data.msg || "Registration failed";
-      return;
+      throw new Error(data.error || data.msg || "Registration failed");
     }
 
-    // Show success message
-    errorBox.style.color = "green";
-    errorBox.textContent = "Registration successful! Redirecting to login...";
+    showMessage(
+      errorBox,
+      "✅ Registration successful! Redirecting to login...",
+      "success"
+    );
 
     // Redirect to login after short delay
     setTimeout(() => {
       window.location.href = "login.html";
     }, 2000);
   } catch (err) {
-    console.error("Registration error:", err);
-    errorBox.textContent =
-      "Network error - make sure backend is running on port 5000";
+    console.error("❌ Registration error:", err);
+    showMessage(errorBox, `❌ ${err.message}`, "error");
   } finally {
     // Reset button state
-    submitBtn.textContent = originalText;
-    submitBtn.disabled = false;
+    if (submitBtn) {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
   }
 }
 
-// Utility function to get auth headers for authenticated requests
+// UTILITY FUNCTIONS
+
+// Show message with styling
+function showMessage(element, message, type) {
+  if (!element) return;
+
+  element.textContent = message;
+  element.className = `message ${type}`;
+
+  // Auto-hide success messages after delay
+  if (type === "success") {
+    setTimeout(() => {
+      element.textContent = "";
+      element.className = "message";
+    }, 5000);
+  }
+}
+
+// Demo login function for testing
+function demoLogin(role) {
+  let email, password;
+
+  if (role === "admin") {
+    email = "admin@tenderconnect.com";
+    password = "admin123";
+  } else {
+    email = "toelokemwa@gmail.com";
+    password = "toel123";
+  }
+
+  // Try different possible email field IDs
+  const emailField =
+    document.getElementById("loginEmail") || document.getElementById("email");
+  const passwordField =
+    document.getElementById("loginPassword") ||
+    document.getElementById("password");
+
+  if (emailField) emailField.value = email;
+  if (passwordField) passwordField.value = password;
+
+  console.log(`🔐 Demo ${role} credentials filled`);
+
+  // Show confirmation message
+  const messageDiv =
+    document.getElementById("loginError") ||
+    document.getElementById("loginMessage");
+  if (messageDiv) {
+    showMessage(
+      messageDiv,
+      `Demo ${role} credentials filled! Click Login to continue.`,
+      "success"
+    );
+  }
+}
+
+// Get auth headers for authenticated requests
 function getAuthHeaders() {
   const token = localStorage.getItem("token");
   return {
@@ -137,16 +287,18 @@ function getAuthHeaders() {
   };
 }
 
-// Check if user is logged in (for other pages)
+// Check if user is logged in (for page protection)
 function checkAuth() {
   const token = localStorage.getItem("token");
   const user = localStorage.getItem("user");
 
   if (!token || !user) {
-    // Redirect to login if not authenticated
+    // Redirect to login if not authenticated (except public pages)
+    const currentPage = window.location.pathname;
     if (
-      !window.location.href.includes("login.html") &&
-      !window.location.href.includes("register.html")
+      !currentPage.includes("login.html") &&
+      !currentPage.includes("register.html") &&
+      !currentPage.includes("index.html")
     ) {
       window.location.href = "login.html";
     }
@@ -156,9 +308,34 @@ function checkAuth() {
   return JSON.parse(user);
 }
 
+// Check if user is admin
+function isAdmin() {
+  const user = checkAuth();
+  return user && user.role === "admin";
+}
+
 // Logout function
 function logout() {
+  console.log("👋 Logging out...");
   localStorage.removeItem("token");
   localStorage.removeItem("user");
+  localStorage.removeItem("role");
+  localStorage.removeItem("savedTenders");
+  localStorage.removeItem("recentTenders");
   window.location.href = "login.html";
 }
+
+// Get current user info
+function getCurrentUser() {
+  const userStr = localStorage.getItem("user");
+  return userStr ? JSON.parse(userStr) : null;
+}
+
+// Make functions globally available
+window.loginUser = loginUser;
+window.registerUser = registerUser;
+window.demoLogin = demoLogin;
+window.logout = logout;
+window.checkAuth = checkAuth;
+window.isAdmin = isAdmin;
+window.getCurrentUser = getCurrentUser;
