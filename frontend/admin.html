@@ -26,19 +26,43 @@
       <section class="admin-section">
         <h2>Add New Tender</h2>
 
-        <form id="addTenderForm" enctype="multipart/form-data">
+        <form id="addTenderForm">
+          <!-- Required Fields -->
           <input type="text" id="title" placeholder="Tender Title" required />
           <textarea
             id="description"
             placeholder="Description"
             required
           ></textarea>
+          <input type="text" id="category" placeholder="Category" required />
+          <input type="text" id="county" placeholder="County" required />
 
-          <input type="text" id="category" placeholder="Category" />
-          <input type="text" id="county" placeholder="County" />
+          <!-- New Fields -->
+          <input
+            type="text"
+            id="tender_number"
+            placeholder="Tender Number (e.g., MBA/IT/2024/003)"
+          />
+          <input
+            type="text"
+            id="procurement_entity"
+            placeholder="Procuring Entity"
+          />
+          <input
+            type="number"
+            id="value"
+            placeholder="Value in KES"
+            step="0.01"
+          />
 
-          <label>Deadline:</label>
-          <input type="date" id="deadline" />
+          <label>Closing Date:</label>
+          <input type="date" id="closing_date" required />
+
+          <label>Requirements (comma separated):</label>
+          <textarea
+            id="requirements"
+            placeholder="Business registration, Tax compliance, AGPO certificate..."
+          ></textarea>
 
           <label>PDF Document (optional):</label>
           <input type="file" id="pdf" accept="application/pdf" />
@@ -49,10 +73,50 @@
         <p id="addTenderMsg"></p>
       </section>
 
+      <!-- EDIT TENDER SLIDING PANEL -->
+      <div id="editPanel" class="edit-panel hidden">
+        <div class="edit-panel-header">
+          <h2>Edit Tender</h2>
+          <button id="closePanel" class="close-btn">&times;</button>
+        </div>
+
+        <form id="editTenderForm" class="edit-panel-body">
+          <input type="hidden" id="edit_id" />
+
+          <label>Title</label>
+          <input type="text" id="edit_title" required />
+
+          <label>Description</label>
+          <textarea id="edit_description"></textarea>
+
+          <label>Category</label>
+          <input type="text" id="edit_category" />
+
+          <label>County</label>
+          <input type="text" id="edit_county" />
+
+          <label>Tender Number</label>
+          <input type="text" id="edit_tender_number" />
+
+          <label>Procuring Entity</label>
+          <input type="text" id="edit_procurement_entity" />
+
+          <label>Value (KES)</label>
+          <input type="number" id="edit_value" />
+
+          <label>Closing Date</label>
+          <input type="date" id="edit_closing_date" />
+
+          <label>Requirements</label>
+          <textarea id="edit_requirements"></textarea>
+
+          <button type="submit" class="btn-primary full">Save Changes</button>
+        </form>
+      </div>
+
       <!-- TENDER LIST -->
       <section class="admin-section">
         <h2>Existing Tenders</h2>
-
         <div id="adminTenderList"></div>
       </section>
     </div>
